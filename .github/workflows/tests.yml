@@ -1,0 +1,12 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+      - name: again with memory checks
+        run: make -B test CFLAGS="-std=c99 -Wall -Wextra -Werror -g -fsanitize=address,undefined"
